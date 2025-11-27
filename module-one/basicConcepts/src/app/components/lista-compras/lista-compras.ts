@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ItemLista} from './carlist';
+import { NgClass } from '@angular/common';
 
 
 @Component({
   selector: 'app-lista-compras',
-  imports: [FormsModule],
+  imports: [FormsModule, NgClass],
   templateUrl: './lista-compras.html',
   styleUrl: './lista-compras.scss',
 })
@@ -22,6 +23,10 @@ export class ListaCompras {
     this.lista.push(itemLista);
 
     this.item = '';
+  }
+
+  riscarItem(i:ItemLista){
+    i.listed = !i.listed
   }
 
 }
