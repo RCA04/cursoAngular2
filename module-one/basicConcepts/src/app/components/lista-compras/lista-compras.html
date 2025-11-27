@@ -20,16 +20,17 @@
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <td>1</td>
-                <td>arroz</td>
-                <td><input type='checkbox'/> </td>
-            </tr>
-            <tr>
-                <td>2</td>
-                <td>cuscuz</td>
-                <td><input type='checkbox'/> </td>
-            </tr>
+
+            @for( i of lista; track i.id){
+                <tr>
+                    <td>{{i.id}}</td>
+                    <td>{{i.nome}}</td>
+                    <td><input type='checkbox'/> </td>
+                </tr>
+            } @empty {
+                <tr colspan="3">Nenhum item adicionado</tr>
+            }
+
         </tbody>
     </table>
 
