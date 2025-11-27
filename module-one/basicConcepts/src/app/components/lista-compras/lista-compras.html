@@ -1,8 +1,13 @@
 <div class="container">
     <h1>lista de compras</h1>
 
-    <form class="add-car-form">
-        <input type="text" id="item" placeholder="Digite o nome do Item"/>
+    <form #frm="ngForm" (ngSubmit)="adicionarItem()" class="add-car-form">
+        <input type="text" id="item"
+         placeholder="Digite o nome do Item"
+         name="item"
+         [(ngModel)]="item"
+         placeholder="Digite o Nome do item"
+         />
         <button type = "submit">Adicionar</button>
     </form>
 
