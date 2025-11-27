@@ -13,8 +13,12 @@
         <button type="submit">Somar</button>
     </form>
 
+
     <div class="result-display">
-        <p>Resultado: <strong><span id="result">{{resultado}}</span></strong></p>
+    
+        @if (resultado) {
+            <p>Resultado: <strong><span id="result">{{resultado}}</span></strong></p>
+        }
 
     </div>
 
