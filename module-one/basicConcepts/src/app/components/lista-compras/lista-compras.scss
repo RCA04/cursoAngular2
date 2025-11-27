@@ -42,7 +42,7 @@ input:focus{
     border-color: #0056b3;
 }
 
-button{
+button[type = 'submit' ]{
     padding: 10px;
     border: none;
     border-radius: 8px;
@@ -54,9 +54,26 @@ button{
     cursor: pointer;
 }
 
-button:hover{
+button[type = 'submit']:hover{
     scale: 110%;
     background: #0056b3;
+}
+
+button[type='button']{
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: #d51f1f;
+    color: #fff;
+    font-size: 16px;
+    transition: all;
+    transition-duration: 0.5s;
+    cursor: pointer;
+}
+
+button[type='button']:hover{
+    scale: 110%;
+    background: #d54f1f
 }
 
 table{

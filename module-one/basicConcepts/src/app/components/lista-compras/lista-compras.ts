@@ -13,7 +13,7 @@ import { NgClass } from '@angular/common';
 export class ListaCompras {
 
   lista: ItemLista[] = [];
-  item:string = ''
+  item:string = '';
 
   adicionarItem(){
     let itemLista = new ItemLista();
@@ -27,6 +27,10 @@ export class ListaCompras {
 
   riscarItem(i:ItemLista){
     i.listed = !i.listed
+  }
+
+  cleanupList(){
+    this.lista = [];
   }
 
 }
