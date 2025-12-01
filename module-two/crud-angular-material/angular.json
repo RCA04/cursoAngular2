@@ -31,6 +31,7 @@
               }
             ],
             "styles": [
+              "@angular/material/prebuild-themes/indigo-pink.css",
               "src/styles.scss"
             ]
           },
