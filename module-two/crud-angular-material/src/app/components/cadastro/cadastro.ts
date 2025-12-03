@@ -6,6 +6,8 @@ import {MatInputModule} from '@angular/material/input'
 import {FormsModule} from '@angular/forms'
 import {MatIconModule} from '@angular/material/icon'
 import {MatButtonModule} from '@angular/material/button'
+import { Cliente } from './cliente';
+import { ClienteService } from '../../services/cliente/cliente-service';
 
 @Component({
   selector: 'app-cadastro',
@@ -23,5 +25,15 @@ import {MatButtonModule} from '@angular/material/button'
   styleUrl: './cadastro.scss',
 })
 export class Cadastro {
+
+  cliente: Cliente = Cliente.newClient();
+
+  constructor(private service: ClienteService){
+
+  }
+
+  salvar(){
+    this.service.salvar(this.cliente)
+  }
 
 }
