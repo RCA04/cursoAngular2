@@ -1,8 +1,20 @@
 import { Component } from '@angular/core';
-
+import { MatInputModule } from  '@angular/material/input';
+import { MatCardModule } from  '@angular/material/card';
+import { FlexLayoutModule } from '@angular/flex-layout';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTableModule } from '@angular/material/table';
+import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-consulta',
-  imports: [],
+  imports: [
+    MatInputModule,
+    MatCardModule,
+    MatIconModule,
+    MatTableModule,
+    FormsModule,
+    FlexLayoutModule
+  ],
   templateUrl: './consulta.html',
   styleUrl: './consulta.scss',
 })
