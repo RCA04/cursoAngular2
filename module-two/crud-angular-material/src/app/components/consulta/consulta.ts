@@ -5,6 +5,7 @@ import { FlexLayoutModule } from '@angular/flex-layout';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
 @Component({
   selector: 'app-consulta',
   imports: [
@@ -12,6 +13,7 @@ import { FormsModule } from '@angular/forms';
     MatCardModule,
     MatIconModule,
     MatTableModule,
+    MatButtonModule,
     FormsModule,
     FlexLayoutModule
   ],
