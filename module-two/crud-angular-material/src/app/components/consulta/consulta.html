@@ -74,6 +74,16 @@
                         <th mat-header-cell *matHeaderCellDef>Email</th>
                         <td mat-cell *matCellDef='let cl'>{{cl.email}}</td>
                     </ng-container>
+                    
+                    <ng-container matColumnDef="acoes">
+                        <th mat-header-cell *matHeaderCellDef></th>
+                        <td mat-cell *matCellDef='let cl'>
+                            <button type="button" mat-button (click)="preparaEditar(cl.id)">
+                                <mat-icon fontIcon="edit"/>
+                                Editar
+                            </button>
+                        </td>
+                    </ng-container>
                 
 
                 <tr mat-header-row *matHeaderRowDef="colunasTabela"></tr>

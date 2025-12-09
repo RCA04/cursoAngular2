@@ -9,6 +9,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Cliente } from '../cadastro/cliente';
 import { ClienteService } from '../../services/cliente/cliente-service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-consulta',
@@ -31,7 +32,11 @@ export class Consulta implements OnInit {
   listaClientes: Cliente[] = [];
   colunasTabela: string[] = ["id", "nome", "cpf", "dataNascimento", "email", 'acoes'];
 
-  constructor (private service: ClienteService){
+  constructor (
+    private service: ClienteService,
+    private router : Router
+  ){
+    
 
   }
 
@@ -41,6 +46,11 @@ export class Consulta implements OnInit {
 
   pesquisar(){
     this.listaClientes = this.service.pesquisarCliente(this.nomeBusca)
+  }
+
+  preparaEditar(id : string){
+    this.router.navigate(['/cadastro'], {queryParams:{'id': id}})
+
   }
 
 }
