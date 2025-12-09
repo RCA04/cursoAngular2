@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Cliente } from '../../components/cadastro/cliente';
 
+
 @Injectable({
   providedIn: 'root',
 })
@@ -13,6 +14,17 @@ export class ClienteService {
     storage.push(cliente);
 
     localStorage.setItem(ClienteService.REPO_CLIENTES, JSON.stringify(storage))
+  }
+
+  atualizar( cliente:Cliente){
+    const storage = this.obterStorage();
+    storage.forEach( c => {
+        if(c.id === cliente.id){
+          Object.assign(c, cliente)
+        }    
+
+    })
+    localStorage.setItem(ClienteService.REPO_CLIENTES, JSON.stringify(storage));
   }
 
   pesquisarCliente(nomeBusca:string) : Cliente[]{
@@ -45,5 +57,7 @@ export class ClienteService {
       return clientes;
     
   }
+
+
 
 }

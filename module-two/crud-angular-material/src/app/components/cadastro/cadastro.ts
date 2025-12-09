@@ -8,7 +8,7 @@ import {MatIconModule} from '@angular/material/icon'
 import {MatButtonModule} from '@angular/material/button'
 import { Cliente } from './cliente';
 import { ClienteService } from '../../services/cliente/cliente-service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-cadastro',
@@ -32,7 +32,8 @@ export class Cadastro implements OnInit{
 
   constructor(
     private service: ClienteService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private router: Router  
   ){
 
   }
@@ -55,8 +56,13 @@ export class Cadastro implements OnInit{
   }
 
   salvar(){
-    this.service.salvar(this.cliente);
-    this.cliente = Cliente.newClient();
+    if(!this.atualizando){
+      this.service.salvar(this.cliente);
+      this.cliente = Cliente.newClient();
+    } else{
+      this.service.atualizar(this.cliente);
+      this.router.navigate(['/Consulta'])
+    }
   }
 
 }

@@ -57,14 +57,19 @@
 
                 </mat-card-content>
                 <mat-card-actions>
-                    <button mat-flat-button class="commonbtn" type="submit">
-                        <mat-icon fontIcon="save"></mat-icon>
-                        Salvar
-                    </button>
-                    <button mat-flat-button class="commonbtn">
-                        <mat-icon fontIcon="refresh"></mat-icon>
-                        Atualizar
-                    </button>
+                    @if(!atualizando){
+
+                        <button mat-flat-button class="commonbtn" type="submit">
+                            <mat-icon fontIcon="save"></mat-icon>
+                            Salvar
+                        </button>
+                    }
+                    @else {
+                        <button mat-flat-button class="commonbtn">
+                            <mat-icon fontIcon="refresh"></mat-icon>
+                            Atualizar
+                        </button>
+                    }
                     <button mat-flat-button class='alertbtn'>
                         <mat-icon fontIcon="backspace"></mat-icon>
                         Limpar
