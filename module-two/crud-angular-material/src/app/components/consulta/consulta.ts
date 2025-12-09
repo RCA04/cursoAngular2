@@ -29,7 +29,7 @@ export class Consulta implements OnInit {
 
   nomeBusca : string = '';
   listaClientes: Cliente[] = [];
-  colunasTabela: string[] = ["id", "nome", "cpf", "dataNascimento", "email"];
+  colunasTabela: string[] = ["id", "nome", "cpf", "dataNascimento", "email", 'acoes'];
 
   constructor (private service: ClienteService){
 
