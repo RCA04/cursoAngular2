@@ -42,8 +42,14 @@ export class Cadastro implements OnInit{
       const params = query['params']
       const id = params['id']
       if(id){
-        this.atualizando = true;
+      
+        let clienteEncontrado = this.service.buscarClientePorId(id);
+        if(clienteEncontrado){
+          this.atualizando = true;
+          this.cliente = clienteEncontrado
+        }
         this.cliente = this.service.buscarClientePorId(id) || Cliente.newClient();
+  
       }
     })
   }
