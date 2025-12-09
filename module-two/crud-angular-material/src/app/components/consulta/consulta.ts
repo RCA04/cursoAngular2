@@ -27,6 +27,7 @@ import { ClienteService } from '../../services/cliente/cliente-service';
 })
 export class Consulta implements OnInit {
 
+  nomeBusca : string = '';
   listaClientes: Cliente[] = [];
   colunasTabela: string[] = ["id", "nome", "cpf", "dataNascimento", "email"];
 
@@ -36,6 +37,10 @@ export class Consulta implements OnInit {
 
   ngOnInit(){
     this.listaClientes = this.service.pesquisarCliente("");
+  }
+
+  pesquisar(){
+    this.listaClientes = this.service.pesquisarCliente(this.nomeBusca)
   }
 
 }
