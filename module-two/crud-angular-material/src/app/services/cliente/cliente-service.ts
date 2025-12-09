@@ -14,8 +14,12 @@ export class ClienteService {
 
     localStorage.setItem(ClienteService.REPO_CLIENTES, JSON.stringify(storage))
   }
+
+  pesquisarCliente(nome:string) : Cliente[]{
+    return this.obterStorage();
+  }
   
-  obterStorage() : Cliente[] { 
+  private obterStorage() : Cliente[] { 
 
     const repositorioClientes = localStorage.getItem(ClienteService.REPO_CLIENTES) 
     if(repositorioClientes){
