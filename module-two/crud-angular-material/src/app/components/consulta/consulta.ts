@@ -49,7 +49,7 @@ export class Consulta implements OnInit {
   }
 
   preparaEditar(id : string){
-    this.router.navigate(['/cadastro'], {queryParams:{'id': id}})
+    this.router.navigate(['/Cadastro'], {queryParams:{'id': id}})
 
   }
 
