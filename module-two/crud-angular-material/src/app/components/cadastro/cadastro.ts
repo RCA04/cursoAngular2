@@ -3,14 +3,17 @@ import {FlexLayoutModule} from '@angular/flex-layout'
 import {MatCardModule} from '@angular/material/card'
 import {MatFormFieldModule} from '@angular/material/form-field'
 import {MatInputModule} from '@angular/material/input'
-import {FormsModule} from '@angular/forms'
 import {MatIconModule} from '@angular/material/icon'
 import {MatButtonModule} from '@angular/material/button'
+import {MatSelectModule} from '@angular/material/select'
+import {FormsModule} from '@angular/forms'
 import {MatSnackBar} from '@angular/material/snack-bar'
 import { Cliente } from './cliente';
 import { ClienteService } from '../../services/cliente/cliente-service';
 import { ActivatedRoute, Router } from '@angular/router';
 import {NgxMaskDirective , provideNgxMask} from  'ngx-mask'
+import { BrasilapiService } from '../../services/api/brasilapi-service';
+import { Estado, Municipio } from '../../services/api/brasilapi.models';
 
 @Component({
   selector: 'app-cadastro',
@@ -18,11 +21,12 @@ import {NgxMaskDirective , provideNgxMask} from  'ngx-mask'
   [
     FlexLayoutModule, 
     MatCardModule, 
-    FormsModule, 
     MatFormFieldModule, 
     MatInputModule,
     MatIconModule,
     MatButtonModule,
+    MatSelectModule,
+    FormsModule, 
     NgxMaskDirective
   ],providers:[ 
     provideNgxMask()
@@ -35,9 +39,12 @@ export class Cadastro implements OnInit{
   cliente: Cliente = Cliente.newClient();
   atualizando : boolean = false;
   snack: MatSnackBar = inject(MatSnackBar);
+  estados: Estado[] = [];
+  municipios: Municipio[] = [];
 
   constructor(
     private service: ClienteService,
+    private BrasilApiservice: BrasilapiService,
     private route: ActivatedRoute,
     private router: Router  
   ){
@@ -76,6 +83,13 @@ export class Cadastro implements OnInit{
   mostarMensagem(message: string){
     this.snack.open(message , '',{
       duration: 1500
+    })
+  }
+
+  carregarUFs(){
+    this.BrasilApiservice.listarUFs().subscribe({
+      next: listaEstados => this.estados = listaEstados,
+      error: erro => console.log('algo deu errado! ERROR: ',  erro)
     })
   }
 
