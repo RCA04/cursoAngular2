@@ -16,11 +16,13 @@ export class BrasilapiService {
   }
 
   listarUFs() : Observable<Estado[]>{
-    return this.http.get<Estado[]>(this.baseURL + '/ibge/uf/v1');
+    const path = '/ibge/uf/v1';
+    return this.http.get<Estado[]>(this.baseURL + path);
   }
 
   listarMunicipios(uf:string) : Observable<Municipio[]>{
-    return this.http.get<Municipio[]>(this.baseURL + '/ibg/municipios/v1/' + uf);
+    const path = '/ibg/municipios/v1/' + uf;
+    return this.http.get<Municipio[]>(this.baseURL + path);
   }
 
   }
