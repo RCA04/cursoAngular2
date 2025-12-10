@@ -82,9 +82,22 @@
                                 <mat-icon fontIcon="edit"/>
                                 Editar
                             </button>
+                            @if(!deletando){
+                                <button type="button" mat-button (click)="preparaDeletar(cl.id)">
+                                    <mat-icon fontIcon="delete"/>
+                                    Deletar
+                                </button>
+                            } @else{
+                                <button type="button" mat-button (click)="deletar(cl)">
+                                    <mat-icon fontIcon="quenstion_mark"/>
+                                    Confirmar
+                                </button>
+                            }
                         </td>
                     </ng-container>
-                
+
+                    
+                    
 
                 <tr mat-header-row *matHeaderRowDef="colunasTabela"></tr>
                 <tr mat-row *matRowDef="let row, columns: colunasTabela"></tr>

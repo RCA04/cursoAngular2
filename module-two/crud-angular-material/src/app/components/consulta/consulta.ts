@@ -29,6 +29,7 @@ import { Router } from '@angular/router';
 export class Consulta implements OnInit {
 
   nomeBusca : string = '';
+  deletando : boolean = false;
   listaClientes: Cliente[] = [];
   colunasTabela: string[] = ["id", "nome", "cpf", "dataNascimento", "email", 'acoes'];
 
@@ -52,5 +53,16 @@ export class Consulta implements OnInit {
     this.router.navigate(['/Cadastro'], {queryParams:{'id': id}})
 
   }
+
+  preparaDeletar(id : string){
+    this.deletando = true;
+  }
+
+  deletar(cliente: Cliente){
+    this.service.deletar(cliente);
+    this.listaClientes = this.service.pesquisarCliente("");
+    this.deletando = false;
+  }
+  
 
 }
