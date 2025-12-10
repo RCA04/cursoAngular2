@@ -7,6 +7,7 @@ import {MatIconModule} from '@angular/material/icon'
 import {MatButtonModule} from '@angular/material/button'
 import {MatSelectModule} from '@angular/material/select'
 import {FormsModule} from '@angular/forms'
+import { CommonModule } from '@angular/common';
 import {MatSnackBar} from '@angular/material/snack-bar'
 import { Cliente } from './cliente';
 import { ClienteService } from '../../services/cliente/cliente-service';
@@ -27,6 +28,7 @@ import { Estado, Municipio } from '../../services/api/brasilapi.models';
     MatButtonModule,
     MatSelectModule,
     FormsModule, 
+    CommonModule,
     NgxMaskDirective
   ],providers:[ 
     provideNgxMask()
