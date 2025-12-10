@@ -82,8 +82,8 @@
                                 <mat-icon fontIcon="edit"/>
                                 Editar
                             </button>
-                            @if(!deletando){
-                                <button type="button" mat-button (click)="preparaDeletar(cl.id)">
+                            @if(!cl.deletando){
+                                <button type="button" mat-button (click)="preparaDeletar(cl)">
                                     <mat-icon fontIcon="delete"/>
                                     Deletar
                                 </button>
