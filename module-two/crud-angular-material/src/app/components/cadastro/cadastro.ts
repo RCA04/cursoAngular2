@@ -5,7 +5,7 @@ import {MatFormFieldModule} from '@angular/material/form-field'
 import {MatInputModule} from '@angular/material/input'
 import {MatIconModule} from '@angular/material/icon'
 import {MatButtonModule} from '@angular/material/button'
-import {MatSelectModule} from '@angular/material/select'
+import {MatSelectChange, MatSelectModule} from '@angular/material/select'
 import {FormsModule} from '@angular/forms'
 import { CommonModule } from '@angular/common';
 import {MatSnackBar} from '@angular/material/snack-bar'
@@ -40,6 +40,7 @@ export class Cadastro implements OnInit{
 
   cliente: Cliente = Cliente.newClient();
   atualizando : boolean = false;
+  ufSelecionada: boolean = false;
   snack: MatSnackBar = inject(MatSnackBar);
   estados: Estado[] = [];
   municipios: Municipio[] = [];
@@ -93,6 +94,17 @@ export class Cadastro implements OnInit{
       next: listaEstados => this.estados = listaEstados,
       error: erro => console.log('algo deu errado! ERROR: ',  erro)
     })
+  }
+
+  carregarMunicipios( e : MatSelectChange){
+   const ufSelecionada = e.value;
+
+   this.BrasilApiservice.listarMunicipios(ufSelecionada).subscribe({
+    next: listarMunicipios => this.municipios = listarMunicipios,
+    error : erro => console.log('algo deu errado! ERROR: ', erro)
+
+   })
+
   }
 
 }
