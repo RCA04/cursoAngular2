@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import {FlexLayoutModule} from '@angular/flex-layout'
 import {MatCardModule} from '@angular/material/card'
 import {MatFormFieldModule} from '@angular/material/form-field'
@@ -6,6 +6,7 @@ import {MatInputModule} from '@angular/material/input'
 import {FormsModule} from '@angular/forms'
 import {MatIconModule} from '@angular/material/icon'
 import {MatButtonModule} from '@angular/material/button'
+import {MatSnackBar} from '@angular/material/snack-bar'
 import { Cliente } from './cliente';
 import { ClienteService } from '../../services/cliente/cliente-service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -33,6 +34,7 @@ export class Cadastro implements OnInit{
 
   cliente: Cliente = Cliente.newClient();
   atualizando : boolean = false;
+  snack: MatSnackBar = inject(MatSnackBar);
 
   constructor(
     private service: ClienteService,
@@ -63,10 +65,18 @@ export class Cadastro implements OnInit{
     if(!this.atualizando){
       this.service.salvar(this.cliente);
       this.cliente = Cliente.newClient();
+      this.mostarMensagem('Salvo com Sucesso')
     } else{
       this.service.atualizar(this.cliente);
       this.router.navigate(['/Consulta'])
+      this.mostarMensagem('Cliente Alterado com Sucesso')
     }
+  }
+
+  mostarMensagem(message: string){
+    this.snack.open(message , '',{
+      duration: 1500
+    })
   }
 
 }
