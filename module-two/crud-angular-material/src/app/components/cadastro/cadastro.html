@@ -65,7 +65,7 @@
                         <div fxLayout="column" fxFlex="400px">
                             <mat-form-field class="full-width">
                                 <mat-label>UF: *</mat-label>
-                                <mat-select (selectionChange)="carregarMunicipios($event)">
+                                <mat-select [(value)]="cliente.uf" (selectionChange)="carregarMunicipios($event)">
                                     <mat-option *ngFor="let uf of estados" [value]="uf.sigla">
                                         {{uf.sigla}} - {{uf.nome}}
                                     </mat-option>
@@ -78,7 +78,7 @@
                             <div fxLayout="column" fxFlex="400px">
                                 <mat-form-field class="full-width">
                                     <mat-label>Município: *</mat-label>
-                                    <mat-select>
+                                    <mat-select [(value)]="cliente.municipio">
                                         <mat-option *ngFor="let mn of municipios" [value]="mn.nome">
                                             {{mn.nome}}
                                         </mat-option>

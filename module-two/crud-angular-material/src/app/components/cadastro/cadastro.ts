@@ -40,7 +40,7 @@ export class Cadastro implements OnInit{
 
   cliente: Cliente = Cliente.newClient();
   atualizando : boolean = false;
-  ufSelecionada: boolean = false;
+  ufSelecionada: string = ''
   snack: MatSnackBar = inject(MatSnackBar);
   estados: Estado[] = [];
   municipios: Municipio[] = [];
@@ -55,6 +55,8 @@ export class Cadastro implements OnInit{
   }
 
   ngOnInit(): void {
+    this.carregarUFs();
+
     this.route.queryParamMap.subscribe((query : any) =>{
       const params = query['params']
       const id = params['id']
@@ -64,6 +66,10 @@ export class Cadastro implements OnInit{
         if(clienteEncontrado){
           this.atualizando = true;
           this.cliente = clienteEncontrado
+          if(this.cliente.uf){
+            const e = { value : this.cliente.uf}
+            this.carregarMunicipios(e as MatSelectChange)
+          }
         }
         this.cliente = this.service.buscarClientePorId(id) || Cliente.newClient();
   
