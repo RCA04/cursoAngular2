@@ -1,9 +1,14 @@
 {
-    "categorias":[
-        {
-            "id":"1",
-            "nome":"Restaurantes",
-            "descricao": "Lugares para alimentação"
-        }
-    ]
+  "categorias": [
+    {
+      "id": "2",
+      "categoria": "Shopping",
+      "descricao": "Lugar de se comprar coisas e passeio"
+    },
+    {
+      "id": "4c23",
+      "categoria": "Restaurantes",
+      "descricao": "Lugar para Alimentação"
+    }
+  ]
 }
