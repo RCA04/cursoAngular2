@@ -9,7 +9,23 @@ const routes: Routes = [
     children:[
       {
         path:'categorias',
-        loadChildren:()=> import('../categorias/categorias-module').then(m=>m.CategoriasModule)
+        loadChildren:()=> import('../categorias/categorias-module').then(m=>m.CategoriasModule),
+        pathMatch: 'full',
+        data:{titulo: 'Cadastro', subTitulo: 'Cadastre uma nova Categoria'}
+      },
+      {
+        path:'lugares',
+        loadChildren:()=>import('../lugares/lugares-module').then(m=>m.LugaresModule),
+        pathMatch:'full',
+        data:{titulo: 'Lugares', subTitulo: 'Cadastre um novo Lugar'}
+
+      },
+      {
+        path:'galeria',
+        loadChildren:()=>import('../galeria/galeria-module').then(m=>m.GaleriaModule),
+        pathMatch:'full',
+        data:{titulo: 'Lista de Lugares', subTitulo: 'Descubra os melhores locais para se divertir'}
+
       }
     ]
   }
