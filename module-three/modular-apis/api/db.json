@@ -9,6 +9,14 @@
       "id": "4c23",
       "categoria": "Restaurantes",
       "descricao": "Lugar para Alimentação"
+    },
+    {
+      "id": "3780",
+      "nome": "Praia",
+      "descricao": "areina"
     }
+  ],
+  "lugares" : [
+    
   ]
 }
